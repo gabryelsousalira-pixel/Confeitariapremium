@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MAISON DOUCE — Confeitaria artesanal</title>
+<meta name="claude:search" content="Site editorial de confeitaria premium fictícia, Maison Douce. Seletor interativo de sabores de bolo, bolo em destaque, animação de montagem do bolo no scroll, camadas interativas, galeria, avaliações demonstrativas e encomenda por WhatsApp. Visual creme e chocolate, inspirado em confeitarias francesas.">
+<meta name="description" content="MAISON DOUCE — escolha seu bolo e faça algo que valha a pena lembrar.">
+<meta property="og:title" content="MAISON DOUCE">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500&family=Caveat:wght@400&display=swap">
+<style>
+:root{--cr:#F5F0E8;--ch:#38251F;--dk:#211713;--ca:#B7835B;--be:#DCCDBB;--serif:'Cormorant Garamond',Georgia,serif;--sans:'Inter',system-ui,sans-serif;--hand:'Caveat',cursive;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-behavior:smooth;scroll-padding-top:70px}*{box-sizing:border-box;margin:0}
+body{background:var(--cr);color:var(--ch);font:300 16px/1.7 var(--sans);overflow-x:hidden}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:.98;letter-spacing:-.01em}em{font-style:italic;color:var(--ca)}
+.w{padding:0 clamp(20px,5vw,72px)}section{position:relative}
+.eb{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--ca);display:block;margin-bottom:18px}
+.hand{font-family:var(--hand);color:var(--ca);font-size:24px;line-height:1.1}
+#pre{position:fixed;inset:0;background:var(--dk);color:var(--cr);z-index:100;display:grid;place-items:center;font:italic 400 clamp(32px,6vw,64px) var(--serif)}#pre span{display:block;overflow:hidden}
+#bar{position:fixed;top:0;left:0;height:2px;width:100%;background:var(--ca);transform:scaleX(0);transform-origin:0;z-index:70}
+nav{position:fixed;top:0;left:0;right:0;z-index:60;display:flex;justify-content:space-between;align-items:center;padding:calc(18px + env(safe-area-inset-top,0px)) clamp(20px,5vw,72px) 18px;transition:.4s}
+nav.s{background:#F5F0E8ee;backdrop-filter:blur(12px);padding-top:calc(10px + env(safe-area-inset-top,0px));padding-bottom:10px}
+.logo{font:500 24px var(--serif);letter-spacing:.28em}.logo small{display:block;font:300 8px var(--sans);letter-spacing:.3em;margin-top:2px}
+.lk{display:flex;gap:34px;font-size:11px;letter-spacing:.2em;text-transform:uppercase}
+.ul{position:relative}.ul:after{content:"";position:absolute;left:0;bottom:-5px;height:1px;width:100%;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .5s cubic-bezier(.7,0,.2,1)}.ul:hover:after{transform:scaleX(1);transform-origin:left}
+.ic{display:flex;gap:18px;align-items:center}.ic button{background:none;border:0;cursor:pointer;display:grid;place-items:center;width:36px;height:36px;position:relative}
+.ic svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.4}.cn{position:absolute;top:2px;right:0;font-size:9px;background:var(--ca);color:#fff;border-radius:50%;width:15px;height:15px;line-height:15px;text-align:center}
+.bg{display:none!important}
+#mob{position:fixed;inset:0;background:var(--dk);color:var(--cr);z-index:65;display:flex;flex-direction:column;justify-content:center;padding:40px;gap:10px;font:400 clamp(38px,11vw,60px)/1.1 var(--serif);clip-path:circle(0 at 100% 0);transition:clip-path .7s cubic-bezier(.7,0,.2,1)}#mob.o{clip-path:circle(150% at 100% 0)}
+#cp{position:fixed;top:70px;right:clamp(12px,3vw,40px);width:min(340px,92vw);background:#fff;box-shadow:0 30px 70px #21171344;z-index:62;padding:22px;opacity:0;visibility:hidden;transform:translateY(-10px);transition:.35s;font-size:14px}#cp.o{opacity:1;visibility:visible;transform:none}#cp li{list-style:none;display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--be)}
+.btn{display:inline-flex;align-items:center;gap:12px;padding:17px 32px;border-radius:99px;background:var(--dk);color:var(--cr);font:500 11px var(--sans);letter-spacing:.2em;text-transform:uppercase;border:0;cursor:pointer;transition:background .3s;will-change:transform}.btn:hover{background:var(--ca)}.btn.l{background:none;border:1px solid currentColor;color:inherit}.btn.l:hover{background:var(--cr);color:var(--dk)}
+.hero{min-height:100svh;display:grid;grid-template-columns:1fr 1.15fr;align-items:center;gap:20px;padding-top:110px;padding-bottom:140px;background:radial-gradient(60% 70% at 65% 45%,#fff8,transparent 70%),var(--cr);position:relative}
+.hero h1{font-size:clamp(44px,6.4vw,104px)}.ln{display:block;overflow:hidden;padding-bottom:.07em}.ln i{display:block;font-style:normal}
+.hero .pre{letter-spacing:.5em;font-size:12px;margin-bottom:20px;display:block}.hero p.d{max-width:34ch;margin:26px 0 34px;font-size:15px}
+.stage{position:relative;display:grid;place-items:center}.stage .mc{width:min(100%,720px)}
+.fl{position:absolute;right:0;top:12%;display:grid;gap:8px;z-index:3}
+.chip{display:flex;align-items:center;gap:12px;padding:6px 22px 6px 6px;border-radius:99px;background:#ffffffb8;border:1px solid transparent;cursor:pointer;font-size:12px;transition:.4s cubic-bezier(.2,.8,.2,1);min-width:150px}
+.chip i{width:36px;height:36px;border-radius:50%;box-shadow:inset 0 0 0 3px #fff,0 2px 8px #2117132a}.chip:hover{transform:translateX(-6px)}
+.chip.on{background:var(--cr);border-color:var(--ca);box-shadow:0 12px 30px #21171325;transform:translateX(-14px)}.chip.sug{box-shadow:0 0 0 2px var(--ca),0 0 24px #B7835B88}
+.sc{position:absolute;left:clamp(20px,5vw,72px);bottom:46px;display:flex;align-items:center;gap:14px;font-size:10px;letter-spacing:.25em}.sc b{width:44px;height:44px;border:1px solid var(--ch);border-radius:50%;display:grid;place-items:center;font-weight:300}
+.hero .hd{position:absolute;right:26%;top:16%;transform:rotate(-8deg)}
+.wave{position:absolute;left:0;right:0;bottom:-1px;line-height:0}.wave svg{width:100%;height:90px}
+.mood{background:var(--dk);color:var(--cr);padding:70px 0 80px;display:grid;grid-template-columns:.8fr 2fr;gap:40px;align-items:center}
+.mood h2{font-size:clamp(42px,5vw,80px)}.mood h2 small{display:block;font:300 13px var(--sans);letter-spacing:.3em;margin-bottom:10px}
+.mg{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.md{border:1px solid #DCCDBB33;border-radius:200px 200px 28px 28px;padding:30px 16px 24px;text-align:center;cursor:pointer;background:#ffffff0d;transition:.5s cubic-bezier(.2,.8,.2,1);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:inherit}
+.md:hover,.md.on{background:var(--cr);color:var(--dk);transform:translateY(-8px)}.md span{display:block;font:italic 40px var(--serif);margin-bottom:10px;color:var(--ca)}
+#mm{margin-top:18px;font-size:14px;opacity:.85;min-height:24px}
+.ft{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(28px,5vw,80px);align-items:center;padding-top:clamp(70px,9vw,130px);padding-bottom:clamp(70px,9vw,130px);background:linear-gradient(100deg,#fff6,var(--be) 130%)}
+.ft .mc{width:100%}.ft h2{font-size:clamp(44px,6vw,92px);margin-bottom:14px}.pr{font:500 34px var(--serif);margin:22px 0}
+.ing{display:grid;gap:12px;margin:26px 0;font-size:14px}.ing div{display:flex;gap:14px;align-items:center;border-left:1px solid var(--ca);padding-left:14px}
+.bd{height:230vh;background:var(--dk);color:var(--cr);padding:0}
+.bp{height:100svh;display:grid;grid-template-columns:.8fr 1.4fr;align-items:center;gap:30px;overflow:hidden}
+.bp h2{font-size:clamp(40px,5vw,76px);margin-bottom:12px}.stp{display:grid;gap:12px;margin-top:30px}.stp div{display:flex;gap:16px;align-items:baseline;opacity:.3;transition:.5s;font-size:14px}.stp div.on{opacity:1}.stp b{font:italic 400 28px var(--serif);color:var(--ca)}
+.bp .ck{width:min(100%,620px);margin:auto}
+.dna{display:grid;grid-template-columns:.8fr 1.3fr .9fr;gap:30px;align-items:center;padding-top:clamp(70px,9vw,120px);padding-bottom:clamp(70px,9vw,120px)}
+.dna h2{font-size:clamp(44px,6vw,92px)}.ly{display:grid;gap:6px}.ly button{display:grid;grid-template-columns:36px 1fr;text-align:left;background:none;border:0;border-bottom:1px solid var(--be);padding:14px 0;cursor:pointer;opacity:.55;transition:.4s}
+.ly button.on{opacity:1;padding-left:10px;border-color:var(--ca)}.ly b{font:italic 22px var(--serif);color:var(--ca)}.ly small{display:block;font-size:13px;opacity:.8}
+.band{transition:transform .5s cubic-bezier(.2,.8,.2,1),opacity .4s,filter .4s;cursor:pointer}.band.dim{opacity:.35}.band.on{transform:translateX(22px);filter:brightness(1.12) drop-shadow(0 8px 14px #21171355)}
+.gal{background:var(--be)}.gh{padding-top:clamp(70px,9vw,120px)}.gh h2{font-size:clamp(44px,6vw,92px);margin-bottom:40px}
+.gg{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:clamp(110px,15vw,220px);gap:14px;padding-bottom:clamp(70px,9vw,120px)}
+.gg>div{overflow:hidden;background:var(--cr);display:grid;place-items:center;border:1px solid #38251F22;clip-path:inset(0 0 100% 0)}.gg>div svg{width:88%;transition:transform 1s cubic-bezier(.2,.8,.2,1)}.gg>div:hover svg{transform:scale(1.1)}
+.gg>div:nth-child(1){grid-column:span 3;grid-row:span 2}.gg>div:nth-child(2){grid-column:span 3}.gg>div:nth-child(3){grid-column:span 2}.gg>div:nth-child(4){grid-column:span 1}.gg>div:nth-child(5){grid-column:span 2;grid-row:span 2}.gg>div:nth-child(6){grid-column:span 4}
+.mq{overflow:hidden;white-space:nowrap;background:var(--ch);color:var(--cr);padding:22px 0;font:italic 400 clamp(26px,3.6vw,50px) var(--serif)}.mq div{display:inline-block;animation:mq 32s linear infinite}.mq span{padding:0 26px}.mq b{color:var(--ca);font-weight:400}@keyframes mq{to{transform:translateX(-50%)}}
+.rv{padding-top:clamp(60px,8vw,110px);padding-bottom:clamp(60px,8vw,110px);background:#FBF7F0}.rh{display:flex;justify-content:space-between;align-items:end;margin-bottom:34px;gap:20px;flex-wrap:wrap}.rh h2{font-size:clamp(36px,4.6vw,70px)}
+.ar{display:flex;gap:10px}.ar button{width:48px;height:48px;border-radius:50%;border:1px solid var(--ch);background:none;cursor:pointer;font-size:18px;transition:.3s}.ar button:hover{background:var(--ch);color:var(--cr)}
+.rg{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.rc{background:#fff;padding:26px;box-shadow:0 10px 40px #38251F12;border-radius:6px;font-size:14px}.rc .a{display:flex;align-items:center;gap:12px;margin-top:16px}.rc .a i{width:38px;height:38px;border-radius:50%;background:var(--ca);color:#fff;display:grid;place-items:center;font:italic 18px var(--serif)}.st{color:var(--ca);letter-spacing:3px;margin-bottom:10px}
+.end{height:90svh;min-height:520px;background:radial-gradient(50% 60% at 50% 55%,#6b3a2688,transparent 70%),radial-gradient(30% 30% at 12% 80%,#B7835B44,transparent),var(--dk);color:var(--cr);display:grid;place-items:center;text-align:center;overflow:hidden;--x:50%;--y:50%}
+.end:before{content:"";position:absolute;inset:0;background:radial-gradient(380px circle at var(--x) var(--y),#B7835B44,transparent 70%)}.end>div{position:relative}.end h2{font-size:clamp(44px,8vw,128px);max-width:11ch;margin:12px auto 38px}.end .btn{background:none;border:1px solid var(--cr)}.end .btn:hover{background:var(--cr);color:var(--dk)}
+.fl2{position:absolute;opacity:.5;width:min(34vw,320px)}.fl2 path{fill:none;stroke:var(--ca);stroke-width:1.4;stroke-linecap:round}
+footer{background:#160f0c;color:var(--be);padding:56px 0 calc(34px + env(safe-area-inset-bottom,0px));font-size:13px}footer .r{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}footer a{margin-right:22px}
+.cur{position:fixed;left:0;top:0;width:34px;height:34px;margin:-17px;border:1px solid var(--ca);border-radius:50%;pointer-events:none;z-index:90;transition:width .3s,height .3s,margin .3s,background .3s}.cur.h{width:68px;height:68px;margin:-34px;background:#B7835B33}
+.ck{display:block;overflow:visible}.mc{filter:drop-shadow(0 30px 30px #21171322)}
+@media(hover:none),(max-width:900px){.cur{display:none}}
+@media(max-width:900px){.lk{display:none}.bg{display:grid!important}.hero,.ft,.dna,.bp,.mood{grid-template-columns:1fr}.hero{padding-top:100px;padding-bottom:110px}.fl{position:static;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));margin-top:10px}.hero .hd{display:none}.mg{grid-template-columns:1fr 1fr}.rg{grid-template-columns:1fr}.rc:nth-child(n+2){display:none}.gg{grid-template-columns:repeat(2,1fr)}.gg>div:nth-child(n){grid-column:auto;grid-row:auto}.gg>div:nth-child(1){grid-column:span 2}.bp{padding-top:70px;align-content:start}.bd{height:200vh}.sc{display:none}.chip{min-width:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style></head><body>
+<div id="pre"><span><i>Maison Douce</i></span></div><div id="bar"></div><div class="cur" id="cur"></div>
+<nav id="nav"><a href="#home" class="logo">MAISON DOUCE<small>THE CAKE EXPERIENCE</small></a>
+<div class="lk"><a class="ul" href="#home">Home</a><a class="ul" href="#bolos">Bolos</a><a class="ul" href="#sobre">Sobre</a><a class="ul" href="#avaliacoes">Avaliações</a><a class="ul" href="#contato">Contato</a></div>
+<div class="ic"><button aria-label="Buscar bolos" id="sr"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button><button aria-label="Carrinho" id="ct"><svg viewBox="0 0 24 24"><path d="M3 4h3l2.5 11h9L20 7H7"/><circle cx="9" cy="19" r="1.2"/><circle cx="17" cy="19" r="1.2"/></svg><span class="cn" id="cn">0</span></button><button class="bg" id="bg" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></svg></button></div></nav>
+<div id="mob"><a href="#home">Home</a><a href="#bolos">Bolos</a><a href="#sobre">Sobre</a><a href="#avaliacoes">Avaliações</a><a href="#contato">Contato</a></div>
+<div id="cp"><h3 style="font-size:26px;margin-bottom:10px">Seu carrinho</h3><ul id="cl"></ul><p id="ctt" style="margin:14px 0"></p><a class="btn" id="ck" target="_blank" rel="noopener" href="#">Finalizar no WhatsApp</a></div>
+
+<header class="hero w" id="home"><div><span class="pre">D O N ' T &nbsp; J U S T</span><h1><span class="ln"><i>Have a slice.</i></span><span class="ln"><i>Have a <em>moment.</em></i></span></h1><p class="d fd">Mais do que bolos, criamos momentos comestíveis, feitos com amor, para seus dias mais especiais.</p><a class="btn mag fd" href="#bolos">Explorar bolos</a></div>
+<div class="stage"><div class="mc" id="mc1"></div><div class="hd hand fd">pure indulgence<br>in every bite</div><div class="fl fd" id="fl"></div></div>
+<div class="sc fd"><b>↓</b>SCROLL PARA EXPLORAR</div>
+<div class="wave"><svg viewBox="0 0 1440 90" preserveAspectRatio="none"><path d="M0 90V30Q360 100 720 50T1440 40V90z" fill="#211713"/></svg></div></header>
+
+<section class="mood w" id="bolos"><div><h2><small>ESCOLHA SEU</small>Mood</h2><p style="margin-top:12px;font-size:14px;opacity:.8">Porque todo sentimento merece um bolo.</p></div>
+<div><div class="mg" id="mg"></div><p id="mm"></p></div></section>
+
+<section class="ft w"><div class="mc" id="mc2"></div><div><span class="eb">Bolo em destaque</span><h2 id="fn"></h2><p id="fs" class="hand" style="font-size:28px;margin-bottom:12px"></p><p id="fd"></p><div class="pr" id="fp"></div>
+<div class="ing"><div>Ingredientes premium, selecionados um a um</div><div>Assado diariamente, em pequenos lotes</div><div>Personalizável para cada ocasião</div></div>
+<button class="btn mag" id="add">Adicionar ao carrinho →</button><p class="hand" style="margin-top:20px;font-size:20px">Visualização 360° não incluída nesta versão demonstrativa.</p></div></section>
+
+<section class="bd" id="bd"><div class="bp w"><div><span class="eb">The cake comes alive</span><h2>Assista ao bolo <em>ganhar vida.</em></h2><p style="font-size:14px;opacity:.8">Role para ver a mágica acontecer.</p>
+<div class="stp" id="stp"><div><b>01</b>Massa — tudo começa com um bolo simples.</div><div><b>02</b>Creme — uma camada de indulgência.</div><div><b>03</b>Ganache — lisa, rica, irresistível.</div><div><b>04</b>Decoração — porque não é só bolo, é um sentimento.</div></div></div><div id="bk"></div></div></section>
+
+<section class="dna w" id="sobre"><div><span class="eb">Por dentro do bolo</span><h2>The cake <em>DNA</em></h2><p style="margin:14px 0">Camadas de amor, em cada mordida.</p><p class="hand">toque em cada camada</p></div>
+<svg viewBox="0 0 420 300" class="ck" id="sl" role="img" aria-label="Corte do bolo em camadas"><ellipse cx="200" cy="280" rx="190" ry="14" fill="#211713" opacity=".15"/>
+<g class="band" data-i="0"><path d="M30 40h300l50 22v38H30z" fill="#2b1810"/><path d="M30 40l50-18h300l-50 18z" fill="#4a2a1e"/></g>
+<g class="band" data-i="1"><rect x="30" y="100" width="350" height="44" fill="#f5ebdc"/></g>
+<g class="band" data-i="2"><rect x="30" y="144" width="350" height="56" fill="#5a3022"/></g>
+<g class="band" data-i="3"><rect x="30" y="200" width="350" height="44" fill="#a1683f"/><g fill="#7a4a2c"><circle cx="70" cy="222" r="6"/><circle cx="150" cy="218" r="5"/><circle cx="240" cy="224" r="7"/><circle cx="320" cy="220" r="5"/></g></g></svg>
+<div class="ly" id="ly"></div></section>
+
+<div class="mq"><div id="mqi"></div></div>
+
+<section class="gal"><div class="w gh"><span class="eb">Galeria</span><h2>Ateliê <em>em detalhes</em></h2></div><div class="w"><div class="gg" id="gg"></div></div></section>
+
+<section class="rv w" id="avaliacoes"><div class="rh"><div><span class="eb">Avaliações demonstrativas</span><h2>Sweet words<br>from our customers</h2></div><div class="ar"><button id="pv" aria-label="Anterior">←</button><button id="nx" aria-label="Próximo">→</button></div></div><div class="rg" id="rg"></div></section>
+
+<section class="end" id="contato"><svg class="fl2" style="left:2%;bottom:6%" viewBox="0 0 300 200"><path id="fp1" d="M10 190C60 120 90 60 150 20M150 20C140 70 170 110 230 130M150 20C190 40 240 40 290 10M80 150C110 130 140 140 160 170"/></svg>
+<div class="w"><span class="hand" style="font-size:30px">it's more than cake.</span><h2>Make something worth remembering.</h2><a class="btn mag l" id="wa" target="_blank" rel="noopener" href="#">Crie seu momento</a><p class="hand" style="margin-top:22px">life is sweeter with cake</p></div></section>
+<footer><div class="w r"><div><b style="font:500 22px var(--serif);letter-spacing:.25em;color:var(--cr)">MAISON DOUCE</b><p id="ad"></p><p id="hr"></p></div><div><a class="ul" id="ig" target="_blank" rel="noopener" href="#">Instagram</a><a class="ul" id="wa2" target="_blank" rel="noopener" href="#">WhatsApp</a></div></div><div class="w" style="margin-top:26px;opacity:.55;font-size:11px">© 2026 Maison Douce. Marca e conteúdo demonstrativos.</div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+// ===== CONFIG DEMONSTRATIVA =====
+// Para usar fotos reais: preencha "photo" com data URI ou arquivo hospedado junto do site.
+const CONFIG={whats:"5511999999999",insta:"https://instagram.com/maisondouce.demo",addr:"Rua Demonstrativa, 123 — São Paulo (fictício)",hours:"Ter–Dom · 9h às 19h",
+flavors:[
+{n:"Chocolate Trufado",k:"Chocolate",s:"rich, smooth, irresistible",d:"Camadas de massa úmida de cacau, ganache aveludada e uma pitada de cacau, finalizado com raspas de chocolate feitas à mão.",p:299,sp:"#4a2a1e",cr:"#f1e3cf",gn:"#2b1810",dc:"#6b3a26",tp:"#B7835B",photo:""},
+{n:"Baunilha de Tahiti",k:"Baunilha",s:"light, airy, timeless",d:"Massa leve de baunilha, chantilly artesanal e cobertura de creme amanteigado com flores comestíveis.",p:269,sp:"#eed9b3",cr:"#fffaf0",gn:"#f7efe2",dc:"#e3c99a",tp:"#B7835B",photo:""},
+{n:"Morango & Creme",k:"Morango",s:"fresh, sweet, delicate",d:"Massa branca, recheio de creme e morangos frescos, com ganache de chocolate rosé e fruta por cima.",p:289,sp:"#f2c1c1",cr:"#fff3ef",gn:"#e46a7d",dc:"#c92f4a",tp:"#7a1f2e",photo:""},
+{n:"Red Velvet",k:"Red Velvet",s:"bold, velvety, romantic",d:"Massa aveludada vermelha, cream cheese frosting e acabamento clássico, feito para dizer o que as palavras não dizem.",p:309,sp:"#8e1f2c",cr:"#fff6ec",gn:"#fff6ec",dc:"#b3263a",tp:"#6b1620",photo:""},
+{n:"Pistache Siciliano",k:"Pistache",s:"rare, elegant, special",d:"Massa de pistache, creme de nozes e ganache verde, com pistaches triturados e um toque cítrico.",p:329,sp:"#b9cf8f",cr:"#fbf6e4",gn:"#8fb06a",dc:"#5f8a45",tp:"#e9d27a",photo:""}],
+moods:[["♡","Eu quero chocolate",[0],"Para quem não precisa de motivo."],["♥","Estou apaixonado",[3,2],"Red Velvet e Morango contam o que você sente."],["✦","Estou comemorando",[1,2],"Leveza e frutas para brindar."],["❀","Quero algo especial",[4,3],"Sabores raros para momentos únicos."]],
+reviews:[["Camila R.","Experiência incrível, o bolo chegou impecável."],["Rafael T.","Sabor e acabamento de confeitaria francesa."],["Beatriz M.","Fez da nossa comemoração algo inesquecível."],["Lucas A.","O melhor chocolate que já provei."],["Joana P.","Delicado, bonito e muito saboroso."]]};
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],F=CONFIG.flavors;
+const rm=matchMedia("(prefers-reduced-motion:reduce)").matches,fine=matchMedia("(hover:hover) and (min-width:901px)").matches;
+const wa=t=>`https://wa.me/${CONFIG.whats}?text=${encodeURIComponent(t||"Olá! Quero criar um momento com a Maison Douce.")}`;
+const brl=n=>"R$ "+n.toLocaleString("pt-BR");
+// bolo renderizado em vetor (ou foto, se configurada)
+function cake(f){if(f.photo)return`<img class="ck" style="width:100%" alt="${f.n}" src="${f.photo}">`;
+return`<svg viewBox="0 0 400 380" class="ck" role="img" aria-label="${f.n}"><ellipse cx="200" cy="338" rx="175" ry="20" fill="#211713" opacity=".18"/><path d="M172 332h56l14 28H158z" fill="#e6ddd0"/><ellipse cx="200" cy="322" rx="170" ry="26" fill="#efe8de"/><ellipse cx="200" cy="316" rx="168" ry="23" fill="#fff" opacity=".75"/>
+<g class="g1"><rect x="85" y="236" width="230" height="72" fill="${f.sp}"/><ellipse cx="200" cy="308" rx="115" ry="14" fill="${f.sp}"/><rect x="85" y="236" width="230" height="72" fill="#000" opacity=".06"/></g>
+<g class="g2"><rect x="85" y="206" width="230" height="30" fill="${f.cr}"/><ellipse cx="200" cy="236" rx="115" ry="13" fill="${f.cr}"/></g>
+<g class="g1b g1"><rect x="85" y="180" width="230" height="30" fill="${f.sp}"/><ellipse cx="200" cy="210" rx="115" ry="13" fill="${f.sp}"/></g>
+<g class="g3"><ellipse cx="200" cy="180" rx="115" ry="22" fill="${f.gn}"/><rect x="85" y="180" width="230" height="22" fill="${f.gn}"/><g fill="${f.gn}"><rect x="102" y="196" width="18" height="44" rx="9"/><rect x="152" y="196" width="18" height="28" rx="9"/><rect x="198" y="196" width="20" height="56" rx="10"/><rect x="250" y="196" width="18" height="32" rx="9"/><rect x="290" y="196" width="18" height="42" rx="9"/></g><ellipse cx="170" cy="174" rx="60" ry="8" fill="#fff" opacity=".18"/></g>
+<g class="g4"><g fill="${f.dc}"><circle cx="150" cy="164" r="19"/><circle cx="200" cy="158" r="22"/><circle cx="250" cy="164" r="19"/></g><g fill="#fff" opacity=".22"><circle cx="144" cy="157" r="6"/><circle cx="193" cy="150" r="7"/><circle cx="244" cy="157" r="6"/></g><g fill="${f.tp}"><polygon points="175,150 192,112 208,148"/><polygon points="205,150 228,120 232,152"/><polygon points="140,160 150,128 164,158"/><circle cx="258" cy="140" r="11"/><circle cx="120" cy="168" r="8"/></g><g fill="${f.tp}" opacity=".7"><circle cx="100" cy="312" r="4"/><circle cx="302" cy="314" r="4"/><circle cx="318" cy="322" r="3"/></g></g></svg>`}
+const chipBg=f=>`linear-gradient(${f.gn} 0 33%,${f.cr} 33% 52%,${f.sp} 52%)`;
+let cur=0,cart=[];
+function setMain(i,anim=true){cur=i;const f=F[i];
+ const put=()=>{$("#mc1").innerHTML=cake(f);$("#mc2").innerHTML=cake(f);$("#fn").innerHTML=f.n;$("#fs").textContent=f.s;$("#fd").textContent=f.d;$("#fp").textContent=brl(f.p)+" a partir de"};
+ $$(".chip").forEach((c,j)=>c.classList.toggle("on",j===i));
+ if(anim&&window.gsap&&!rm){gsap.to([".mc","#fn","#fd","#fp"],{opacity:0,y:10,filter:"blur(8px)",duration:.3,onComplete(){put();gsap.fromTo([".mc","#fn","#fd","#fp"],{opacity:0,scale:.97,filter:"blur(8px)"},{opacity:1,y:0,scale:1,filter:"blur(0)",duration:.7,ease:"power3.out"})}})}else put()}
+$("#fl").innerHTML=F.map((f,i)=>`<button class="chip" data-i="${i}"><i style="background:${chipBg(f)}"></i>${f.k}</button>`).join("");
+$$(".chip").forEach(c=>c.onclick=()=>setMain(+c.dataset.i));
+$("#mg").innerHTML=CONFIG.moods.map((m,i)=>`<button class="md mag" data-i="${i}"><span>${m[0]}</span>${m[1]}</button>`).join("");
+$$(".md").forEach(b=>b.onclick=()=>{const m=CONFIG.moods[b.dataset.i];$$(".md").forEach(x=>x.classList.toggle("on",x===b));$$(".chip").forEach((c,j)=>c.classList.toggle("sug",m[2].includes(j)));$("#mm").textContent=m[3]+" Sugestões: "+m[2].map(j=>F[j].k).join(" e ")+".";setMain(m[2][0]);setTimeout(()=>$$(".chip").forEach(c=>c.classList.remove("sug")),6000)});
+// carrinho
+function drawCart(){$("#cn").textContent=cart.length;$("#cl").innerHTML=cart.map(c=>`<li><span>${c.n}</span><b>${brl(c.p)}</b></li>`).join("")||"<li>Carrinho vazio</li>";$("#ctt").textContent=cart.length?"Total: "+brl(cart.reduce((a,c)=>a+c.p,0)):"";$("#ck").href=wa("Olá! Quero encomendar: "+cart.map(c=>c.n).join(", "))}
+$("#add").onclick=()=>{cart.push(F[cur]);drawCart();$("#cp").classList.add("o");if(window.gsap)gsap.fromTo("#cn",{scale:2},{scale:1,duration:.6,ease:"back.out(3)"})};
+$("#ct").onclick=()=>$("#cp").classList.toggle("o");drawCart();
+$("#sr").onclick=()=>$("#bolos").scrollIntoView({behavior:"smooth"});
+document.addEventListener("click",e=>{if(!e.target.closest("#cp,#ct,#add"))$("#cp").classList.remove("o")});
+// menu mobile e nav
+const mob=$("#mob");$("#bg").onclick=()=>{const o=mob.classList.toggle("o");$("#bg").setAttribute("aria-expanded",o)};$$("#mob a").forEach(a=>a.onclick=()=>mob.classList.remove("o"));
+addEventListener("scroll",()=>{$("#nav").classList.toggle("s",scrollY>60);$("#bar").style.transform=`scaleX(${scrollY/(document.documentElement.scrollHeight-innerHeight||1)})`},{passive:true});
+$("#ig").href=CONFIG.insta;$("#wa").href=$("#wa2").href=wa();$("#ad").textContent=CONFIG.addr;$("#hr").textContent=CONFIG.hours;
+// DNA
+const L=[["Chocolate belga","Rico e aveludado"],["Creme artesanal","Leve e aéreo"],["Massa de cacau","Úmida e macia"],["Crocante de chocolate","Para a crocância perfeita"]];
+$("#ly").innerHTML=L.map((l,i)=>`<button data-i="${i}"><b>0${i+1}</b><span>${l[0]}<small>${l[1]}</small></span></button>`).join("");
+function dna(i){$$("#ly button").forEach((b,j)=>b.classList.toggle("on",j===i));$$(".band").forEach((b,j)=>{b.classList.toggle("on",j===i);b.classList.toggle("dim",j!==i)})}
+$$("#ly button").forEach(b=>{b.onclick=b.onmouseenter=()=>dna(+b.dataset.i)});$$(".band").forEach(b=>{b.onclick=b.onmouseenter=()=>dna(+b.dataset.i)});dna(0);
+// marquee, galeria, avaliações
+$("#mqi").innerHTML=("<span>Chocolate</span><b>✦</b><span>Baunilha</span><b>✦</b><span>Morango</span><b>✦</b><span>Red Velvet</span><b>✦</b><span>Pistache</span><b>✦</b>").repeat(4);
+const gbg=["#DCCDBB","#F5F0E8","#e9d9c3","#B7835B","#f3e8e6","#e8e4d2"];
+$("#gg").innerHTML=[0,2,1,3,4,0].map((x,i)=>`<div style="background:${gbg[i]}">${cake(F[x])}</div>`).join("");
+let ri=0;function rev(){$("#rg").innerHTML=[0,1,2].map(k=>{const r=CONFIG.reviews[(ri+k)%5];return`<div class="rc"><div class="st">★★★★★</div>“${r[1]}”<div class="a"><i>${r[0][0]}</i><span>${r[0]}<br><small style="opacity:.6">depoimento demonstrativo</small></span></div></div>`}).join("");if(window.gsap&&!rm)gsap.from(".rc",{opacity:0,y:20,filter:"blur(6px)",stagger:.1,duration:.6})}
+$("#nx").onclick=()=>{ri=(ri+1)%5;rev()};$("#pv").onclick=()=>{ri=(ri+4)%5;rev()};
+// builder: monta o bolo no scroll
+$("#bk").innerHTML=cake(F[0]);
+setMain(0,false);rev();
+function init(){
+ if(!window.gsap){$("#pre").remove();return}
+ gsap.registerPlugin(ScrollTrigger);
+ const tl=gsap.timeline();
+ tl.from("#pre i",{yPercent:110,duration:.8,ease:"power4.out"}).to("#pre i",{yPercent:-110,duration:.6,ease:"power4.in",delay:.2}).to("#pre",{clipPath:"inset(0 0 100% 0)",duration:.9,ease:"power4.inOut"},"-=.1").set("#pre",{display:"none"})
+ .from("#mc1 .ck",{clipPath:"inset(100% 0 0 0)",scale:1.12,filter:"blur(14px)",duration:1.5,ease:"power3.out"},"-=.4")
+ .from(".hero .ln i",{yPercent:110,stagger:.12,duration:1,ease:"power4.out"},"-=1.1").from(".fd",{opacity:0,y:18,stagger:.12,duration:.8},"-=.6");
+ if(rm)return;
+ gsap.to("#mc1",{yPercent:10,ease:"none",scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:true}});
+ const B=["#bk .g1","#bk .g2","#bk .g3","#bk .g4"],T=gsap.timeline({scrollTrigger:{trigger:"#bd",start:"top top",end:"bottom bottom",scrub:.6}});
+ B.forEach((s,i)=>{gsap.set(s,{opacity:0,y:-70});T.to(s,{opacity:1,y:0,duration:1,ease:"power2.out",onStart(){},onUpdate(){}},i*1.2);
+  ScrollTrigger.create({trigger:"#bd",start:`${i*22+4}% top`,end:`${i*22+26}% top`,onToggle:e=>{if(e.isActive)$$("#stp div").forEach((d,j)=>d.classList.toggle("on",j===i))}})});
+ gsap.set("#bk .g1b",{opacity:0,y:-70});T.to("#bk .g1b",{opacity:1,y:0,duration:1},0.3);
+ $$(".gg>div").forEach((g,i)=>gsap.to(g,{clipPath:"inset(0 0 0% 0)",duration:1.1,delay:(i%3)*.08,ease:"power4.out",scrollTrigger:{trigger:g,start:"top 90%"}}));
+ $$(".gg>div svg").forEach(s=>gsap.fromTo(s,{yPercent:-4},{yPercent:4,ease:"none",scrollTrigger:{trigger:s,scrub:true}}));
+ $$(".mood h2,.ft h2,.dna h2,.gh h2,.rh h2,.end h2").forEach(h=>gsap.from(h,{y:50,opacity:0,filter:"blur(10px)",duration:1.1,ease:"power3.out",scrollTrigger:{trigger:h,start:"top 88%"}}));
+ $$(".md").forEach((m,i)=>gsap.from(m,{y:60,opacity:0,delay:i*.1,duration:.9,scrollTrigger:{trigger:m,start:"top 92%"}}));
+ const p=$("#fp1"),n=p.getTotalLength();gsap.set(p,{strokeDasharray:n,strokeDashoffset:n});gsap.to(p,{strokeDashoffset:0,ease:"none",scrollTrigger:{trigger:".end",start:"top 70%",end:"center center",scrub:true}});
+}
+document.fonts?.ready.then(init)||init();
+// cursor, spotlight, magnetic, tilt
+if(fine&&!rm){const c=$("#cur");let x=0,y=0,cx=0,cy=0;addEventListener("mousemove",e=>{x=e.clientX;y=e.clientY});(function l(){cx+=(x-cx)*.18;cy+=(y-cy)*.18;c.style.transform=`translate(${cx}px,${cy}px)`;requestAnimationFrame(l)})();
+ document.addEventListener("mouseover",e=>c.classList.toggle("h",!!e.target.closest("a,button")));
+ const en=$(".end");en.addEventListener("mousemove",e=>{const r=en.getBoundingClientRect();en.style.setProperty("--x",e.clientX-r.left+"px");en.style.setProperty("--y",e.clientY-r.top+"px")});
+ document.addEventListener("mousemove",e=>$$(".mag").forEach(m=>{const r=m.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2),on=Math.hypot(dx,dy)<90;gsap.to(m,{x:on?dx*.3:0,y:on?dy*.3:0,duration:.5,ease:"power3.out"})}));
+ $$(".rc,.md").forEach(k=>{k.addEventListener("mousemove",e=>{const r=k.getBoundingClientRect(),px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;k.style.transform=`perspective(800px) rotateY(${px*8}deg) rotateX(${-py*8}deg)`});k.addEventListener("mouseleave",()=>k.style.transform="")})}
+</script></body></html>
