@@ -48,6 +48,17 @@ nav.s{background:#F5F0E8ee;backdrop-filter:blur(12px);padding-top:calc(10px + en
 .ft{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(28px,5vw,80px);align-items:center;padding-top:clamp(70px,9vw,130px);padding-bottom:clamp(70px,9vw,130px);background:linear-gradient(100deg,#fff6,var(--be) 130%)}
 .ft .mc{width:100%}.ft h2{font-size:clamp(44px,6vw,92px);margin-bottom:14px}.pr{font:500 34px var(--serif);margin:22px 0}
 .ing{display:grid;gap:12px;margin:26px 0;font-size:14px}.ing div{display:flex;gap:14px;align-items:center;border-left:1px solid var(--ca);padding-left:14px}
+
+/* NOVA SEÇÃO: BOLO 360° */
+.experience{background:var(--cr);padding-top:clamp(70px,9vw,120px);padding-bottom:clamp(70px,9vw,120px);text-align:center;overflow:hidden}
+.experience-content h2{font-size:clamp(44px,6vw,85px);margin-bottom:18px}
+.experience-content p{font-size:14px;opacity:.7}
+.viewer360{width:min(100%,680px);margin:38px auto 18px;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.viewer360:active{cursor:grabbing}
+.viewer360 img{display:block;width:100%;height:auto;pointer-events:none;-webkit-user-drag:none;mix-blend-mode:multiply}
+.experience-hint{display:block;font-size:10px;letter-spacing:.25em;color:var(--ca)}
+/* FIM DA SEÇÃO 360° */
+
 .bd{height:230vh;background:var(--dk);color:var(--cr);padding:0}
 .bp{height:100svh;display:grid;grid-template-columns:.8fr 1.4fr;align-items:center;gap:30px;overflow:hidden}
 .bp h2{font-size:clamp(40px,5vw,76px);margin-bottom:12px}.stp{display:grid;gap:12px;margin-top:30px}.stp div{display:flex;gap:16px;align-items:baseline;opacity:.3;transition:.5s;font-size:14px}.stp div.on{opacity:1}.stp b{font:italic 400 28px var(--serif);color:var(--ca)}
@@ -72,13 +83,14 @@ footer{background:#160f0c;color:var(--be);padding:56px 0 calc(34px + env(safe-ar
 .ck{display:block;overflow:visible}.mc{filter:drop-shadow(0 30px 30px #21171322)}
 @media(hover:none),(max-width:900px){.cur{display:none}}
 @media(max-width:900px){.lk{display:none}.bg{display:grid!important}.hero,.ft,.dna,.bp,.mood{grid-template-columns:1fr}.hero{padding-top:100px;padding-bottom:110px}.fl{position:static;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));margin-top:10px}.hero .hd{display:none}.mg{grid-template-columns:1fr 1fr}.rg{grid-template-columns:1fr}.rc:nth-child(n+2){display:none}.gg{grid-template-columns:repeat(2,1fr)}.gg>div:nth-child(n){grid-column:auto;grid-row:auto}.gg>div:nth-child(1){grid-column:span 2}.bp{padding-top:70px;align-content:start}.bd{height:200vh}.sc{display:none}.chip{min-width:0}}
+@media(max-width:600px){.experience{padding-top:75px;padding-bottom:75px}.viewer360{margin-top:26px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style></head><body>
 <div id="pre"><span><i>Maison Douce</i></span></div><div id="bar"></div><div class="cur" id="cur"></div>
 <nav id="nav"><a href="#home" class="logo">MAISON DOUCE<small>THE CAKE EXPERIENCE</small></a>
-<div class="lk"><a class="ul" href="#home">Home</a><a class="ul" href="#bolos">Bolos</a><a class="ul" href="#sobre">Sobre</a><a class="ul" href="#avaliacoes">Avaliações</a><a class="ul" href="#contato">Contato</a></div>
+<div class="lk"><a class="ul" href="#home">Home</a><a class="ul" href="#bolos">Bolos</a><a class="ul" href="#experiencia">Experiência 360°</a><a class="ul" href="#sobre">Sobre</a><a class="ul" href="#avaliacoes">Avaliações</a><a class="ul" href="#contato">Contato</a></div>
 <div class="ic"><button aria-label="Buscar bolos" id="sr"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button><button aria-label="Carrinho" id="ct"><svg viewBox="0 0 24 24"><path d="M3 4h3l2.5 11h9L20 7H7"/><circle cx="9" cy="19" r="1.2"/><circle cx="17" cy="19" r="1.2"/></svg><span class="cn" id="cn">0</span></button><button class="bg" id="bg" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></svg></button></div></nav>
-<div id="mob"><a href="#home">Home</a><a href="#bolos">Bolos</a><a href="#sobre">Sobre</a><a href="#avaliacoes">Avaliações</a><a href="#contato">Contato</a></div>
+<div id="mob"><a href="#home">Home</a><a href="#bolos">Bolos</a><a href="#experiencia">Experiência 360°</a><a href="#sobre">Sobre</a><a href="#avaliacoes">Avaliações</a><a href="#contato">Contato</a></div>
 <div id="cp"><h3 style="font-size:26px;margin-bottom:10px">Seu carrinho</h3><ul id="cl"></ul><p id="ctt" style="margin:14px 0"></p><a class="btn" id="ck" target="_blank" rel="noopener" href="#">Finalizar no WhatsApp</a></div>
 
 <header class="hero w" id="home"><div><span class="pre">D O N ' T &nbsp; J U S T</span><h1><span class="ln"><i>Have a slice.</i></span><span class="ln"><i>Have a <em>moment.</em></i></span></h1><p class="d fd">Mais do que bolos, criamos momentos comestíveis, feitos com amor, para seus dias mais especiais.</p><a class="btn mag fd" href="#bolos">Explorar bolos</a></div>
@@ -91,7 +103,20 @@ footer{background:#160f0c;color:var(--be);padding:56px 0 calc(34px + env(safe-ar
 
 <section class="ft w"><div class="mc" id="mc2"></div><div><span class="eb">Bolo em destaque</span><h2 id="fn"></h2><p id="fs" class="hand" style="font-size:28px;margin-bottom:12px"></p><p id="fd"></p><div class="pr" id="fp"></div>
 <div class="ing"><div>Ingredientes premium, selecionados um a um</div><div>Assado diariamente, em pequenos lotes</div><div>Personalizável para cada ocasião</div></div>
-<button class="btn mag" id="add">Adicionar ao carrinho →</button><p class="hand" style="margin-top:20px;font-size:20px">Visualização 360° não incluída nesta versão demonstrativa.</p></div></section>
+<button class="btn mag" id="add">Adicionar ao carrinho →</button></div></section>
+
+<!-- SEÇÃO 360°: as imagens 01.png a 08.png ficam na mesma pasta deste HTML -->
+<section class="experience w" id="experiencia">
+  <div class="experience-content">
+    <span class="eb">MAISON DOUCE EXPERIENCE</span>
+    <h2>Um bolo para<br><em>admirar de todos os ângulos.</em></h2>
+    <p>Arraste a imagem para descobrir cada detalhe da nossa criação.</p>
+  </div>
+  <div class="viewer360" id="viewer360" aria-label="Visualização interativa do bolo. Arraste para girar.">
+    <img id="cake360" src="01.png" alt="Bolo Maison Douce em visualização 360 graus" draggable="false">
+  </div>
+  <span class="experience-hint">↔ ARRASTE PARA GIRAR</span>
+</section>
 
 <section class="bd" id="bd"><div class="bp w"><div><span class="eb">The cake comes alive</span><h2>Assista ao bolo <em>ganhar vida.</em></h2><p style="font-size:14px;opacity:.8">Role para ver a mágica acontecer.</p>
 <div class="stp" id="stp"><div><b>01</b>Massa — tudo começa com um bolo simples.</div><div><b>02</b>Creme — uma camada de indulgência.</div><div><b>03</b>Ganache — lisa, rica, irresistível.</div><div><b>04</b>Decoração — porque não é só bolo, é um sentimento.</div></div></div><div id="bk"></div></div></section>
@@ -146,6 +171,43 @@ function setMain(i,anim=true){cur=i;const f=F[i];
  const put=()=>{$("#mc1").innerHTML=cake(f);$("#mc2").innerHTML=cake(f);$("#fn").innerHTML=f.n;$("#fs").textContent=f.s;$("#fd").textContent=f.d;$("#fp").textContent=brl(f.p)+" a partir de"};
  $$(".chip").forEach((c,j)=>c.classList.toggle("on",j===i));
  if(anim&&window.gsap&&!rm){gsap.to([".mc","#fn","#fd","#fp"],{opacity:0,y:10,filter:"blur(8px)",duration:.3,onComplete(){put();gsap.fromTo([".mc","#fn","#fd","#fp"],{opacity:0,scale:.97,filter:"blur(8px)"},{opacity:1,y:0,scale:1,filter:"blur(0)",duration:.7,ease:"power3.out"})}})}else put()}
+
+// ===== VISUALIZAÇÃO 360° =====
+// As imagens estão na raiz do repositório: 01.png, 02.png ... 08.png.
+const viewer360=$("#viewer360");
+const cake360=$("#cake360");
+const frames360=Array.from({length:8},(_,i)=>`${String(i+1).padStart(2,"0")}.png`);
+
+// Pré-carrega as imagens para a rotação ficar mais fluida.
+frames360.forEach(src=>{const img=new Image();img.src=src;});
+
+let currentFrame360=0;
+let dragging360=false;
+let lastX360=0;
+let movement360=0;
+
+viewer360.addEventListener("pointerdown",e=>{
+ dragging360=true;
+ lastX360=e.clientX;
+ movement360=0;
+ viewer360.setPointerCapture(e.pointerId);
+});
+viewer360.addEventListener("pointermove",e=>{
+ if(!dragging360)return;
+ movement360+=e.clientX-lastX360;
+ lastX360=e.clientX;
+ if(Math.abs(movement360)>=18){
+  const direction=movement360<0?1:-1;
+  currentFrame360=(currentFrame360+direction+frames360.length)%frames360.length;
+  cake360.src=frames360[currentFrame360];
+  movement360=0;
+ }
+});
+function stop360(){dragging360=false;}
+viewer360.addEventListener("pointerup",stop360);
+viewer360.addEventListener("pointercancel",stop360);
+
+// sabores
 $("#fl").innerHTML=F.map((f,i)=>`<button class="chip" data-i="${i}"><i style="background:${chipBg(f)}"></i>${f.k}</button>`).join("");
 $$(".chip").forEach(c=>c.onclick=()=>setMain(+c.dataset.i));
 $("#mg").innerHTML=CONFIG.moods.map((m,i)=>`<button class="md mag" data-i="${i}"><span>${m[0]}</span>${m[1]}</button>`).join("");
@@ -157,7 +219,7 @@ $("#ct").onclick=()=>$("#cp").classList.toggle("o");drawCart();
 $("#sr").onclick=()=>$("#bolos").scrollIntoView({behavior:"smooth"});
 document.addEventListener("click",e=>{if(!e.target.closest("#cp,#ct,#add"))$("#cp").classList.remove("o")});
 // menu mobile e nav
-const mob=$("#mob");$("#bg").onclick=()=>{const o=mob.classList.toggle("o");$("#bg").setAttribute("aria-expanded",o)};$$("#mob a").forEach(a=>a.onclick=()=>mob.classList.remove("o"));
+const mob=$("#mob");$("#bg").onclick=()=>{const o=mob.classList.toggle("o");$("#bg").setAttribute("aria-expanded",o)};$$("#mob a").forEach(a=>a.onclick=()=>{mob.classList.remove("o");$("#bg").setAttribute("aria-expanded","false")});
 addEventListener("scroll",()=>{$("#nav").classList.toggle("s",scrollY>60);$("#bar").style.transform=`scaleX(${scrollY/(document.documentElement.scrollHeight-innerHeight||1)})`},{passive:true});
 $("#ig").href=CONFIG.insta;$("#wa").href=$("#wa2").href=wa();$("#ad").textContent=CONFIG.addr;$("#hr").textContent=CONFIG.hours;
 // DNA
@@ -189,11 +251,11 @@ function init(){
  gsap.set("#bk .g1b",{opacity:0,y:-70});T.to("#bk .g1b",{opacity:1,y:0,duration:1},0.3);
  $$(".gg>div").forEach((g,i)=>gsap.to(g,{clipPath:"inset(0 0 0% 0)",duration:1.1,delay:(i%3)*.08,ease:"power4.out",scrollTrigger:{trigger:g,start:"top 90%"}}));
  $$(".gg>div svg").forEach(s=>gsap.fromTo(s,{yPercent:-4},{yPercent:4,ease:"none",scrollTrigger:{trigger:s,scrub:true}}));
- $$(".mood h2,.ft h2,.dna h2,.gh h2,.rh h2,.end h2").forEach(h=>gsap.from(h,{y:50,opacity:0,filter:"blur(10px)",duration:1.1,ease:"power3.out",scrollTrigger:{trigger:h,start:"top 88%"}}));
+ $$(".mood h2,.ft h2,.experience-content h2,.dna h2,.gh h2,.rh h2,.end h2").forEach(h=>gsap.from(h,{y:50,opacity:0,filter:"blur(10px)",duration:1.1,ease:"power3.out",scrollTrigger:{trigger:h,start:"top 88%"}}));
  $$(".md").forEach((m,i)=>gsap.from(m,{y:60,opacity:0,delay:i*.1,duration:.9,scrollTrigger:{trigger:m,start:"top 92%"}}));
  const p=$("#fp1"),n=p.getTotalLength();gsap.set(p,{strokeDasharray:n,strokeDashoffset:n});gsap.to(p,{strokeDashoffset:0,ease:"none",scrollTrigger:{trigger:".end",start:"top 70%",end:"center center",scrub:true}});
 }
-document.fonts?.ready.then(init)||init();
+if(document.fonts&&document.fonts.ready){document.fonts.ready.then(init)}else{init()}
 // cursor, spotlight, magnetic, tilt
 if(fine&&!rm){const c=$("#cur");let x=0,y=0,cx=0,cy=0;addEventListener("mousemove",e=>{x=e.clientX;y=e.clientY});(function l(){cx+=(x-cx)*.18;cy+=(y-cy)*.18;c.style.transform=`translate(${cx}px,${cy}px)`;requestAnimationFrame(l)})();
  document.addEventListener("mouseover",e=>c.classList.toggle("h",!!e.target.closest("a,button")));
