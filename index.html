@@ -2,7 +2,7 @@
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>MAISON DOUCE — Confeitaria artesanal</title>
-<meta name="claude:search" content="Site editorial de confeitaria premium fictícia, Maison Douce. Seletor interativo de sabores de bolo, bolo em destaque, animação de montagem do bolo no scroll, camadas interativas, galeria, avaliações demonstrativas e encomenda por WhatsApp. Visual creme e chocolate, inspirado em confeitarias francesas.">
+<meta name="claude:search" content="Site editorial de confeitaria premium fictícia, Maison Douce. Seletor interativo de sabores de bolo, bolo em destaque, etapas do bolo em botões interativos (massa, creme, ganache, decoração), camadas interativas, galeria, avaliações demonstrativas e encomenda por WhatsApp. Visual creme e chocolate, inspirado em confeitarias francesas.">
 <meta name="description" content="MAISON DOUCE — escolha seu bolo e faça algo que valha a pena lembrar.">
 <meta property="og:title" content="MAISON DOUCE">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500&family=Caveat:wght@400&display=swap">
@@ -55,14 +55,24 @@ nav.s{background:#F5F0E8ee;backdrop-filter:blur(12px);padding-top:calc(10px + en
 .viewer360:active{cursor:grabbing}
 .viewer360 img{display:block;width:100%;height:auto;pointer-events:none;-webkit-user-drag:none;mix-blend-mode:multiply}
 .experience-hint{display:block;font-size:10px;letter-spacing:.25em;color:var(--ca)}
-.bd{height:230vh;background:var(--dk);color:var(--cr);padding:0;position:relative}
-.bp{height:100svh;position:sticky;top:0;display:grid;grid-template-columns:.8fr 1.4fr;align-items:center;gap:30px;overflow:hidden}
+
+/* ETAPAS DO BOLO — botões interativos (sem scroll) */
+.bd{background:radial-gradient(60% 55% at 72% 50%,#3a251c 0%,transparent 70%),var(--dk);color:var(--cr);padding-top:clamp(80px,9vw,130px);padding-bottom:clamp(80px,9vw,130px);position:relative;overflow:hidden}
+.bp{display:grid;grid-template-columns:.8fr 1.4fr;align-items:center;gap:clamp(24px,4vw,60px)}
 .bp h2{font-size:clamp(40px,5vw,76px);margin-bottom:12px}
-.stp{display:grid;gap:12px;margin-top:30px}
-.stp div{display:flex;gap:16px;align-items:baseline;opacity:.3;transition:opacity .35s;font-size:14px}
-.stp div.on{opacity:1}.stp b{font:italic 400 28px var(--serif);color:var(--ca)}
+.stp{display:grid;gap:0;margin-top:32px;border-top:1px solid #DCCDBB26}
+.stp button{display:grid;grid-template-columns:48px 1fr;align-items:center;column-gap:6px;width:100%;min-height:64px;text-align:left;background:transparent;border:0;border-bottom:1px solid #DCCDBB26;border-left:2px solid transparent;padding:14px 12px 14px 14px;color:var(--cr);cursor:pointer;opacity:.38;transition:opacity .45s ease,padding .45s cubic-bezier(.2,.8,.2,1),background .45s ease,border-color .45s ease;-webkit-tap-highlight-color:transparent;touch-action:manipulation;font-size:14px;line-height:1.35}
+.stp button b{font:italic 400 30px var(--serif);color:var(--ca);grid-row:span 2;align-self:center}
+.stp button strong{display:block;font:400 clamp(24px,2.4vw,32px)/1.05 var(--serif);letter-spacing:.01em}
+.stp button small{display:block;font-size:12.5px;font-weight:300;opacity:.85;margin-top:2px}
+.stp button:hover{opacity:.75}
+.stp button.on{opacity:1;padding-left:24px;border-left-color:var(--ca);background:linear-gradient(90deg,#B7835B24,transparent 85%)}
+.stp button.on strong{color:var(--be)}
+.stp button:focus-visible{outline:1px solid var(--ca);outline-offset:2px;opacity:1}
 #bk{width:min(100%,620px);margin:auto;display:grid;place-items:center}
-#buildCake{display:block;width:100%;height:auto;max-height:75svh;object-fit:contain;mix-blend-mode:normal;opacity:1;transition:opacity .18s ease}
+#buildCake{display:block;width:100%;height:auto;max-height:75svh;object-fit:contain;mix-blend-mode:normal;opacity:1;transition:opacity .32s ease,transform .5s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 30px 40px #00000066)}
+#buildCake.out{opacity:0;transform:scale(.985)}
+
 .dna{display:grid;grid-template-columns:.8fr 1.3fr .9fr;gap:30px;align-items:center;padding-top:clamp(70px,9vw,120px);padding-bottom:clamp(70px,9vw,120px)}
 .dna h2{font-size:clamp(44px,6vw,92px)}.ly{display:grid;gap:6px}.ly button{display:grid;grid-template-columns:36px 1fr;text-align:left;background:none;border:0;border-bottom:1px solid var(--be);padding:14px 0;cursor:pointer;opacity:.55;transition:.4s}
 .ly button.on{opacity:1;padding-left:10px;border-color:var(--ca)}.ly b{font:italic 22px var(--serif);color:var(--ca)}.ly small{display:block;font-size:13px;opacity:.8}
@@ -82,8 +92,8 @@ footer{background:#160f0c;color:var(--be);padding:56px 0 calc(34px + env(safe-ar
 .cur{position:fixed;left:0;top:0;width:34px;height:34px;margin:-17px;border:1px solid var(--ca);border-radius:50%;pointer-events:none;z-index:90;transition:width .3s,height .3s,margin .3s,background .3s}.cur.h{width:68px;height:68px;margin:-34px;background:#B7835B33}
 .ck{display:block;overflow:visible}.mc{filter:drop-shadow(0 30px 30px #21171322)}
 @media(hover:none),(max-width:900px){.cur{display:none}}
-@media(max-width:900px){.lk{display:none}.bg{display:grid!important}.hero,.ft,.dna,.bp,.mood{grid-template-columns:1fr}.hero{padding-top:100px;padding-bottom:110px}.fl{position:static;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));margin-top:10px}.hero .hd{display:none}.mg{grid-template-columns:1fr 1fr}.rg{grid-template-columns:1fr}.rc:nth-child(n+2){display:none}.gg{grid-template-columns:repeat(2,1fr)}.gg>div:nth-child(n){grid-column:auto;grid-row:auto}.gg>div:nth-child(1){grid-column:span 2}.bp{padding-top:70px;align-content:start;gap:18px}.bd{height:200vh}.sc{display:none}.chip{min-width:0}#buildCake{max-height:55svh}}
-@media(max-width:600px){.experience{padding-top:75px;padding-bottom:75px}.viewer360{margin-top:26px}.bp{padding-left:20px;padding-right:20px}.bp h2{font-size:clamp(40px,10vw,60px)}.stp{gap:8px;margin-top:20px}.stp div{font-size:12px}#buildCake{max-height:48svh}}
+@media(max-width:900px){.lk{display:none}.bg{display:grid!important}.hero,.ft,.dna,.bp,.mood{grid-template-columns:1fr}.hero{padding-top:100px;padding-bottom:110px}.fl{position:static;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));margin-top:10px}.hero .hd{display:none}.mg{grid-template-columns:1fr 1fr}.rg{grid-template-columns:1fr}.rc:nth-child(n+2){display:none}.gg{grid-template-columns:repeat(2,1fr)}.gg>div:nth-child(n){grid-column:auto;grid-row:auto}.gg>div:nth-child(1){grid-column:span 2}.bd{padding-top:80px;padding-bottom:80px}.bp{gap:26px}.sc{display:none}.chip{min-width:0}#buildCake{max-height:55svh}.stp{margin-top:22px}}
+@media(max-width:600px){.experience{padding-top:75px;padding-bottom:75px}.viewer360{margin-top:26px}.bp h2{font-size:clamp(40px,10vw,60px)}.stp button{min-height:60px;grid-template-columns:42px 1fr}.stp button small{font-size:12px}#buildCake{max-height:48svh}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style></head><body>
 <div id="pre"><span><i>Maison Douce</i></span></div><div id="bar"></div><div class="cur" id="cur"></div>
@@ -117,9 +127,14 @@ footer{background:#160f0c;color:var(--be);padding:56px 0 calc(34px + env(safe-ar
   <span class="experience-hint">↔ ARRASTE PARA GIRAR</span>
 </section>
 
-<section class="bd" id="bd"><div class="bp w"><div><span class="eb">The cake comes alive</span><h2>Assista ao bolo <em>ganhar vida.</em></h2><p style="font-size:14px;opacity:.8">Role para ver a mágica acontecer.</p>
-<div class="stp" id="stp"><div><b>01</b>Massa — tudo começa com um bolo simples.</div><div><b>02</b>Creme — uma camada de indulgência.</div><div><b>03</b>Ganache — lisa, rica, irresistível.</div><div><b>04</b>Decoração — porque não é só bolo, é um sentimento.</div></div></div>
-<div id="bk"><img id="buildCake" src="etapa1.png" alt="Bolo na primeira etapa: massa" draggable="false"></div>
+<section class="bd" id="bd"><div class="bp w"><div><span class="eb">The cake comes alive</span><h2>Assista ao bolo <em>ganhar vida.</em></h2><p style="font-size:14px;opacity:.8">Toque em cada etapa para ver o bolo ser construído.</p>
+<div class="stp" id="stp" role="group" aria-label="Etapas do bolo">
+<button type="button" class="on" data-step="0" aria-pressed="true"><b>01</b><strong>Massa</strong><small>Tudo começa com um bolo simples.</small></button>
+<button type="button" data-step="1" aria-pressed="false"><b>02</b><strong>Creme</strong><small>Uma camada de indulgência.</small></button>
+<button type="button" data-step="2" aria-pressed="false"><b>03</b><strong>Ganache</strong><small>Lisa, rica, irresistível.</small></button>
+<button type="button" data-step="3" aria-pressed="false"><b>04</b><strong>Decoração</strong><small>Porque não é só bolo, é um sentimento.</small></button>
+</div></div>
+<div id="bk"><img id="buildCake" src="etapa1.png" alt="Bolo com a massa" draggable="false" aria-live="polite"></div>
 </div></section>
 
 <section class="dna w" id="sobre"><div><span class="eb">Por dentro do bolo</span><h2>The cake <em>DNA</em></h2><p style="margin:14px 0">Camadas de amor, em cada mordida.</p><p class="hand">toque em cada camada</p></div>
@@ -177,26 +192,32 @@ viewer360.addEventListener("pointermove",e=>{if(!dragging360)return;movement360+
 function stop360(){dragging360=false;}
 viewer360.addEventListener("pointerup",stop360);viewer360.addEventListener("pointercancel",stop360);
 
-// MONTAGEM DO BOLO: quatro imagens reais
+// ETAPAS DO BOLO: quatro botões, quatro imagens reais (sem scroll)
 const buildFrames=["etapa1.png","etapa2.png","etapa3.png","etapa4.png"];
-const buildCake=$("#buildCake"),buildSteps=$$("#stp div");
 const buildDescriptions=["Bolo com a massa","Bolo com massa e creme","Bolo com ganache","Bolo finalizado e decorado"];
-let activeBuildFrame=0;
+const buildCake=$("#buildCake"),buildSteps=$$("#stp button");
+let activeBuildFrame=0,buildToken=0;
 buildFrames.forEach(src=>{const img=new Image();img.src=src;});
-function updateCakeBuild(progress){
- const index=Math.min(3,Math.max(0,Math.floor(progress*4)));
- if(index!==activeBuildFrame){
-  activeBuildFrame=index;
-  buildCake.style.opacity="0";
-  const nextSrc=buildFrames[index];
-  const preloaded=new Image();
-  preloaded.onload=()=>{if(activeBuildFrame===index){buildCake.src=nextSrc;buildCake.alt=buildDescriptions[index];buildCake.style.opacity="1";}};
-  preloaded.onerror=()=>{if(activeBuildFrame===index){buildCake.src=nextSrc;buildCake.alt=buildDescriptions[index];buildCake.style.opacity="1";}};
-  preloaded.src=nextSrc;
- }
- buildSteps.forEach((step,i)=>step.classList.toggle("on",i===index));
+function setBuildStep(index){
+ if(index===activeBuildFrame)return;
+ activeBuildFrame=index;
+ buildSteps.forEach((b,i)=>{const on=i===index;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on?"true":"false")});
+ const token=++buildToken;
+ buildCake.classList.add("out");
+ const pre=new Image();
+ const show=()=>{
+  if(token!==buildToken)return;
+  setTimeout(()=>{
+   if(token!==buildToken)return;
+   buildCake.src=buildFrames[index];
+   buildCake.alt=buildDescriptions[index];
+   requestAnimationFrame(()=>buildCake.classList.remove("out"));
+  },rm?0:170);
+ };
+ pre.onload=show;pre.onerror=show;
+ pre.src=buildFrames[index];
 }
-updateCakeBuild(0);
+buildSteps.forEach((btn,i)=>btn.addEventListener("click",()=>setBuildStep(i)));
 
 // sabores
 $("#fl").innerHTML=F.map((f,i)=>`<button class="chip" data-i="${i}"><i style="background:${chipBg(f)}"></i>${f.k}</button>`).join("");
@@ -235,10 +256,9 @@ function init(){
  .from(".hero .ln i",{yPercent:110,stagger:.12,duration:1,ease:"power4.out"},"-=1.1").from(".fd",{opacity:0,y:18,stagger:.12,duration:.8},"-=.6");
  if(rm)return;
  gsap.to("#mc1",{yPercent:10,ease:"none",scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:true}});
- ScrollTrigger.create({trigger:"#bd",start:"top top",end:"bottom bottom",onUpdate:self=>updateCakeBuild(self.progress)});
  $$(".gg>div").forEach((g,i)=>gsap.to(g,{clipPath:"inset(0 0 0% 0)",duration:1.1,delay:(i%3)*.08,ease:"power4.out",scrollTrigger:{trigger:g,start:"top 90%"}}));
  $$(".gg>div svg").forEach(s=>gsap.fromTo(s,{yPercent:-4},{yPercent:4,ease:"none",scrollTrigger:{trigger:s,scrub:true}}));
- $$(".mood h2,.ft h2,.experience-content h2,.dna h2,.gh h2,.rh h2,.end h2").forEach(h=>gsap.from(h,{y:50,opacity:0,filter:"blur(10px)",duration:1.1,ease:"power3.out",scrollTrigger:{trigger:h,start:"top 88%"}}));
+ $$(".mood h2,.ft h2,.experience-content h2,.dna h2,.gh h2,.rh h2,.end h2,.bp h2").forEach(h=>gsap.from(h,{y:50,opacity:0,filter:"blur(10px)",duration:1.1,ease:"power3.out",scrollTrigger:{trigger:h,start:"top 88%"}}));
  $$(".md").forEach((m,i)=>gsap.from(m,{y:60,opacity:0,delay:i*.1,duration:.9,scrollTrigger:{trigger:m,start:"top 92%"}}));
  const p=$("#fp1"),n=p.getTotalLength();gsap.set(p,{strokeDasharray:n,strokeDashoffset:n});gsap.to(p,{strokeDashoffset:0,ease:"none",scrollTrigger:{trigger:".end",start:"top 70%",end:"center center",scrub:true}});
 }
