@@ -409,4 +409,4 @@ if(fine&&!rm){const c=$("#cur");let x=0,y=0,cx=0,cy=0;addEventListener("mousemov
  const en=$(".end");en.addEventListener("mousemove",e=>{const r=en.getBoundingClientRect();en.style.setProperty("--x",e.clientX-r.left+"px");en.style.setProperty("--y",e.clientY-r.top+"px")});
  document.addEventListener("mousemove",e=>$$(".mag").forEach(m=>{const r=m.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2),on=Math.hypot(dx,dy)<90;gsap.to(m,{x:on?dx*.3:0,y:on?dy*.3:0,duration:.5,ease:"power3.out"})}));
  $$(".rc,.md").forEach(k=>{k.addEventListener("mousemove",e=>{const r=k.getBoundingClientRect(),px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;k.style.transform=`perspective(800px) rotateY(${px*8}deg) rotateX(${-py*8}deg)`});k.addEventListener("mouseleave",()=>k.style.transform="")})}
-</script></body></html>
+</script><script src="dna.js"></script></body></html>
