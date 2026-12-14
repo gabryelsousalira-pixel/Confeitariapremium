@@ -71,3 +71,7 @@ Toda edição tem **Salvar**/**Cancelar**, indicador “Salvando… / Salvo”, 
 - Alterações aparecem no site público na próxima vez que ele for aberto/recarregado (não há atualização em tempo real para visitantes que já estão com a página aberta).
 - Se todos os produtos ficarem inativos, o site volta a exibir os sabores padrão para não ficar vazio.
 - Esqueceu a senha? Redefina em **Authentication → Users** no Supabase.
+
+## Menu de bolos
+
+A seção `#cardapio` (`catalogo.js`) mostra os **produtos ativos** do painel, na ordem definida lá. Textos e mensagem do WhatsApp: **Textos → Menu de bolos**. Publique `catalogo.js` junto com `index.html` e `site-defaults.js`.

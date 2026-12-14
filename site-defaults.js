@@ -34,6 +34,17 @@ const G=[
 ["mood.4.l","Mood 4 · nome","Quero algo especial"],
 ["mood.4.m","Mood 4 · mensagem","Sabores raros para momentos únicos."],
 ["mood.suggest","Rótulo das sugestões","Sugestões:"]]},
+{g:"Menu de bolos (catálogo)",f:[
+["nav.menu","Menu · Cardápio","Menu"],
+["cat.eb","Etiqueta","Cardápio"],
+["cat.title","Título","Nosso menu *de bolos*"],
+["cat.desc","Descrição","Escolha o seu sabor e faça o pedido direto pelo WhatsApp."],
+["cat.btn","Texto do botão","Pedir pelo WhatsApp"],
+["cat.msg","Mensagem do pedido ({bolo} = nome do bolo)","Olá! Gostaria de encomendar o {bolo} da Maison Douce. Poderia me passar mais informações?"],
+["cat.ask","Preço zerado","Sob consulta"],
+["cat.load","Carregando","Carregando o cardápio…"],
+["cat.empty","Sem produtos ativos","Novos sabores em breve."],
+["cat.error","Falha ao carregar","Não foi possível carregar o cardápio. Atualize a página."]]},
 {g:"Bolo em destaque",f:[
 ["feat.eb","Etiqueta","Bolo em destaque"],
 ["feat.i1","Diferencial 1","Ingredientes premium, selecionados um a um"],

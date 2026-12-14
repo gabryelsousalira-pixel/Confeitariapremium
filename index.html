@@ -111,9 +111,9 @@ footer{background:#160f0c;color:var(--be);padding:56px 0 calc(34px + env(safe-ar
 </style></head><body>
 <div id="pre"><span><i>Maison Douce</i></span></div><div id="bar"></div><div class="cur" id="cur"></div>
 <nav id="nav"><a href="#home" class="logo"><span data-t="nav.logo">MAISON DOUCE</span><small data-t="nav.sub">THE CAKE EXPERIENCE</small></a>
-<div class="lk"><a class="ul" href="#home" data-t="nav.home">Home</a><a class="ul" href="#bolos" data-t="nav.bolos">Bolos</a><a class="ul" href="#experiencia" data-t="nav.exp">Experiência 360°</a><a class="ul" href="#sobre" data-t="nav.sobre">Sobre</a><a class="ul" href="#avaliacoes" data-t="nav.aval">Avaliações</a><a class="ul" href="#contato" data-t="nav.contato">Contato</a></div>
+<div class="lk"><a class="ul" href="#home" data-t="nav.home">Home</a><a class="ul" href="#bolos" data-t="nav.bolos">Bolos</a><a class="ul" href="#cardapio" data-t="nav.menu">Menu</a><a class="ul" href="#experiencia" data-t="nav.exp">Experiência 360°</a><a class="ul" href="#sobre" data-t="nav.sobre">Sobre</a><a class="ul" href="#avaliacoes" data-t="nav.aval">Avaliações</a><a class="ul" href="#contato" data-t="nav.contato">Contato</a></div>
 <div class="ic"><button aria-label="Buscar bolos" id="sr"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button><button aria-label="Carrinho" id="ct"><svg viewBox="0 0 24 24"><path d="M3 4h3l2.5 11h9L20 7H7"/><circle cx="9" cy="19" r="1.2"/><circle cx="17" cy="19" r="1.2"/></svg><span class="cn" id="cn">0</span></button><button class="bg" id="bg" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></svg></button></div></nav>
-<div id="mob"><a href="#home" data-t="nav.home">Home</a><a href="#bolos" data-t="nav.bolos">Bolos</a><a href="#experiencia" data-t="nav.exp">Experiência 360°</a><a href="#sobre" data-t="nav.sobre">Sobre</a><a href="#avaliacoes" data-t="nav.aval">Avaliações</a><a href="#contato" data-t="nav.contato">Contato</a></div>
+<div id="mob"><a href="#home" data-t="nav.home">Home</a><a href="#bolos" data-t="nav.bolos">Bolos</a><a href="#cardapio" data-t="nav.menu">Menu</a><a href="#experiencia" data-t="nav.exp">Experiência 360°</a><a href="#sobre" data-t="nav.sobre">Sobre</a><a href="#avaliacoes" data-t="nav.aval">Avaliações</a><a href="#contato" data-t="nav.contato">Contato</a></div>
 <div id="cp"><h3 style="font-size:26px;margin-bottom:10px" data-t="cart.title">Seu carrinho</h3><ul id="cl"></ul><p id="ctt" style="margin:14px 0"></p><a class="btn" id="ck" target="_blank" rel="noopener" href="#" data-t="cart.checkout">Finalizar no WhatsApp</a></div>
 
 <header class="hero w" id="home"><div><span class="pre" data-t="hero.pre">D O N ' T &nbsp; J U S T</span><h1><span class="ln"><i data-t="hero.l1">Have a slice.</i></span><span class="ln"><i data-t="hero.l2">Have a <em>moment.</em></i></span></h1><p class="d fd" data-t="hero.desc">Mais do que bolos, criamos momentos comestíveis, feitos com amor, para seus dias mais especiais.</p><a class="btn mag fd" href="#bolos" data-t="hero.cta">Explorar bolos</a></div>
@@ -129,6 +129,8 @@ footer{background:#160f0c;color:var(--be);padding:56px 0 calc(34px + env(safe-ar
 <button class="btn mag" id="add" data-t="feat.add">Adicionar ao carrinho →</button></div></section>
 
 <section class="bns w" id="bn-inicio" hidden></section>
+
+<section class="cat w" id="cardapio"><div class="cat-h"><span class="eb" data-t="cat.eb">Cardápio</span><h2 data-t="cat.title">Nosso menu <em>de bolos</em></h2><p data-t="cat.desc">Escolha o seu sabor e faça o pedido direto pelo WhatsApp.</p></div><div id="cg"></div></section>
 
 <section class="experience w" id="experiencia">
   <div class="experience-content">
@@ -409,4 +411,4 @@ if(fine&&!rm){const c=$("#cur");let x=0,y=0,cx=0,cy=0;addEventListener("mousemov
  const en=$(".end");en.addEventListener("mousemove",e=>{const r=en.getBoundingClientRect();en.style.setProperty("--x",e.clientX-r.left+"px");en.style.setProperty("--y",e.clientY-r.top+"px")});
  document.addEventListener("mousemove",e=>$$(".mag").forEach(m=>{const r=m.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2),on=Math.hypot(dx,dy)<90;gsap.to(m,{x:on?dx*.3:0,y:on?dy*.3:0,duration:.5,ease:"power3.out"})}));
  $$(".rc,.md").forEach(k=>{k.addEventListener("mousemove",e=>{const r=k.getBoundingClientRect(),px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;k.style.transform=`perspective(800px) rotateY(${px*8}deg) rotateX(${-py*8}deg)`});k.addEventListener("mouseleave",()=>k.style.transform="")})}
-</script><script src="dna.js"></script></body></html>
+</script><script src="dna.js"></script><script src="catalogo.js"></script></body></html>
