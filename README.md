@@ -75,3 +75,15 @@ Toda edição tem **Salvar**/**Cancelar**, indicador “Salvando… / Salvo”, 
 ## Menu de bolos
 
 A seção `#cardapio` (`catalogo.js`) mostra os **produtos ativos** do painel, na ordem definida lá. Textos e mensagem do WhatsApp: **Textos → Menu de bolos**. Publique `catalogo.js` junto com `index.html` e `site-defaults.js`.
+
+## Refinamento editorial (v2)
+
+Nenhum arquivo novo e nenhuma dependência nova: tudo está nos mesmos arquivos de antes (`index.html`, `catalogo.js`, `site-defaults.js`, `admin/index.html`). Publique todos juntos.
+
+- **Hero**: composição editorial com moldura em arco, selo circular, legenda do bolo selecionado, parallax suave (rolagem e mouse) e entrada em sequência. Novos textos editáveis em **Textos → Página inicial**: *Link secundário* e *Selo circular*.
+- **Galeria**: grade assimétrica; cada foto usa a própria proporção (dentro de limites) para não cortar o produto; clique abre em tela cheia com setas, miniaturas, teclado (← → Esc) e deslize no celular.
+- **Enquadramento por foto**: em **Fotos → Galeria**, cada imagem enviada ganha controles *Horizontal* e *Vertical*. Ficam salvos na chave `gallery` de `site_settings` (não precisa rodar SQL novo).
+- **Avaliações**: carrossel com rolagem fluida (arrastar no celular, setas e barra de progresso no desktop).
+- **Cardápio**: cards com foto maior, preço em linha pontilhada, hover com profundidade e botão que respeita o estilo de botão escolhido no painel.
+- **Movimento**: respeita `prefers-reduced-motion`; botões magnéticos e spotlight só em dispositivos com mouse.
+- Correção: o menu mobile agora fecha pelo próprio botão (antes só fechava ao tocar em um link).

@@ -5,21 +5,28 @@ if(!sec||!grid)return;
 const css=document.createElement("style");
 css.textContent=`
 .cat{padding-top:clamp(70px,9vw,130px);padding-bottom:clamp(70px,9vw,130px);background:linear-gradient(var(--cr),color-mix(in srgb,var(--be) 45%,var(--cr)))}
-.cat-h{text-align:center;max-width:620px;margin:0 auto 52px}.cat-h h2{font-size:clamp(40px,6vw,82px);margin-bottom:14px}
-#cg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr));gap:clamp(20px,2.6vw,36px)}
-.cc{display:flex;flex-direction:column;background:#FBF7F0;border:1px solid color-mix(in srgb,var(--ca) 35%,transparent);border-radius:18px;overflow:hidden;opacity:0;transform:translateY(30px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1),box-shadow .4s}
-.cc.in{opacity:1;transform:none}.cc:hover{box-shadow:0 26px 60px #21171326}
-.cc-f{aspect-ratio:4/5;overflow:hidden;background:var(--be);display:grid;place-items:center}
-.cc-f img.ck{width:100%;height:100%;max-width:none;object-fit:cover;transition:transform .9s cubic-bezier(.2,.8,.2,1)}.cc:hover img.ck{transform:scale(1.05)}
-.cc-f svg{width:86%;height:auto}
-.cc-b{display:flex;flex-direction:column;flex:1;gap:10px;padding:24px;overflow-wrap:anywhere}.cc h3{font-size:32px}
-.cc p{font-size:14px;opacity:.82;white-space:pre-line}.cc-p{margin-top:auto;padding-top:8px;font:500 28px var(--serif);color:var(--ca)}
-.cc .btn{display:block;text-align:center}
+.cat-h{text-align:center;max-width:680px;margin:0 auto clamp(40px,6vw,72px)}.cat-h h2{font-size:clamp(42px,6.2vw,88px);margin-bottom:16px}.cat-h p{font-size:15px;opacity:.78}
+#cg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:clamp(22px,3vw,44px)}
+.cc{position:relative;display:flex;flex-direction:column;padding:14px;background:#FBF7F0;border:1px solid color-mix(in srgb,var(--ca) 30%,transparent);border-radius:6px;overflow:hidden;opacity:0;transform:translateY(34px);transition:opacity .9s var(--ease),transform .9s var(--ease),box-shadow .6s var(--ease),border-color .5s}
+.cc.in{opacity:1;transform:none}
+.cc.in:hover{transform:translateY(-8px);border-color:color-mix(in srgb,var(--ca) 70%,transparent);box-shadow:0 40px 70px -24px #2117133f,0 14px 26px -14px #21171326}
+.cc-f{position:relative;aspect-ratio:5/6;overflow:hidden;border-radius:3px;background:var(--be);display:grid;place-items:center}
+.cc-f img.ck{width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 42%;opacity:0;transform:scale(1.001);transition:opacity .9s ease,transform 1.4s var(--ease)}.cc-f img.ck.ok{opacity:1}
+.cc:hover .cc-f img.ck{transform:scale(1.06)}
+.cc-f svg{width:86%;height:auto;transition:transform 1.4s var(--ease)}.cc:hover .cc-f svg{transform:scale(1.05)}
+.cc-b{position:relative;display:flex;flex-direction:column;flex:1;gap:12px;padding:26px 12px 12px;overflow-wrap:anywhere}
+.cc-t{display:flex;align-items:baseline;gap:12px}.cc h3{font-size:clamp(28px,2.4vw,34px);line-height:1.02;min-width:0}
+.cc-l{flex:1;min-width:14px;align-self:end;margin-bottom:.45em;border-bottom:1px dotted color-mix(in srgb,var(--ch) 40%,transparent)}
+.cc-p{font:500 clamp(24px,2vw,28px) var(--serif);color:var(--ca);white-space:nowrap}
+.cc p{font-size:14px;line-height:1.75;opacity:.78;white-space:pre-line;max-width:46ch}
+.cc .btn{width:100%;margin-top:auto;background:transparent;color:var(--ch);border-color:color-mix(in srgb,var(--ch) 45%,transparent)}.cc .btn:before{background:var(--btn)}.cc .btn:hover{color:var(--btnt);border-color:var(--btn)}.cc p+.btn,.cc .cc-t~.btn{margin-top:14px}
+.cc-b>p{flex:1}
 .cat-m{grid-column:1/-1;text-align:center}
+@media(max-width:600px){.cc{padding:10px}.cc-f{aspect-ratio:1/1.05}.cc-b{padding:22px 8px 8px}}
 @media(min-width:901px) and (max-width:1250px){.lk{gap:18px;letter-spacing:.12em}}`;
 document.head.appendChild(css);
 
-const io="IntersectionObserver"in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.1}):null;
+const io=typeof REVEAL!=="undefined"?REVEAL:("IntersectionObserver"in window?{add:(()=>{const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");o.unobserve(e.target)}}),{threshold:.1});return e=>o.observe(e)})()}:null);
 let list=null,state=sbOn?"load":"ok";
 if(!sbOn)list=D.flavors;
 
@@ -40,8 +47,10 @@ function orderLink(name){
 }
 function render(){
  if(state!=="ok"){grid.innerHTML=`<div class="cat-m" role="status"><p>${esc(T(state==="load"?"cat.load":"cat.error"))}</p></div>`;return}
- grid.innerHTML=list.length?list.map((f,i)=>`<article class="cc" style="transition-delay:${(i%3)*90}ms"><div class="cc-f">${cake(f)}</div><div class="cc-b"><h3>${esc(f.n)}</h3><p>${esc(f.d)}</p><div class="cc-p">${f.p>0?brl(f.p):esc(T("cat.ask"))}</div>${orderLink(f.n)}</div></article>`).join(""):`<div class="cat-m"><p>${esc(T("cat.empty"))}</p></div>`;
- grid.querySelectorAll(".cc").forEach(c=>io&&!rm?io.observe(c):c.classList.add("in"));
+ grid.innerHTML=list.length?list.map(f=>`<article class="cc" data-spot><div class="cc-f${f.photo?" ld":""}">${cake(f,true)}</div><div class="cc-b"><div class="cc-t"><h3>${esc(f.n)}</h3><i class="cc-l" aria-hidden="true"></i><span class="cc-p">${f.p>0?brl(f.p):esc(T("cat.ask"))}</span></div><p>${esc(f.d)}</p>${orderLink(f.n)}</div></article>`).join(""):`<div class="cat-m"><p>${esc(T("cat.empty"))}</p></div>`;
+ if(typeof imgReady==="function")imgReady(grid);
+ grid.querySelectorAll(".cc").forEach(c=>io&&!rm?io.add(c):c.classList.add("in"));
+ if(typeof refreshMag==="function")refreshMag();
  if(window.ScrollTrigger)ScrollTrigger.refresh();
 }
 render();

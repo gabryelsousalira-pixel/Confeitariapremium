@@ -19,6 +19,8 @@ const G=[
 ["hero.l2","Título · linha 2","Have a *moment.*"],
 ["hero.desc","Descrição","Mais do que bolos, criamos momentos comestíveis, feitos com amor, para seus dias mais especiais."],
 ["hero.cta","Texto do botão","Explorar bolos"],
+["hero.cta2","Link secundário","Ver cardápio"],
+["hero.seal","Selo circular (texto)","Feito à mão ✦ Pequenos lotes ✦ Sob encomenda ✦"],
 ["hero.hand","Frase manuscrita","pure indulgence\nin every bite"],
 ["hero.scroll","Texto de rolagem","SCROLL PARA EXPLORAR"]]},
 {g:"Escolha seu mood",f:[
@@ -51,6 +53,7 @@ const G=[
 ["feat.i2","Diferencial 2","Assado diariamente, em pequenos lotes"],
 ["feat.i3","Diferencial 3","Personalizável para cada ocasião"],
 ["feat.add","Botão de adicionar","Adicionar ao carrinho →"],
+["feat.added","Botão após adicionar","Adicionado ✓"],
 ["feat.from","Texto após o preço","a partir de"]]},
 {g:"Experiência 360°",f:[
 ["exp.eb","Etiqueta","MAISON DOUCE EXPERIENCE"],
@@ -119,6 +122,12 @@ body:[["Inter","Inter:wght@300;400;500"],["DM Sans","DM+Sans:wght@300;400;500"],
 hand:[["Caveat","Caveat:wght@400"],["Dancing Script","Dancing+Script:wght@400"],["Great Vibes","Great+Vibes"],["Pacifico","Pacifico"]]
 };
 
+/* Galeria editorial: proporção padrão e limites [min,max] de cada foto.
+   O site usa a proporção real da foto dentro desses limites (evita cortar o produto);
+   o painel usa o mesmo mapa para pré-visualizar o enquadramento. */
+window.MD_GALLERY=[
+{ar:1.3,min:1.1,max:1.6},{ar:.8,min:.7,max:.95},{ar:.8,min:.7,max:.95},
+{ar:1,min:.9,max:1.15},{ar:.85,min:.72,max:1},{ar:1.75,min:1.4,max:2.1}];
 window.MD_SCHEMA=G;
 window.MD_FONTS=FONTS;
 window.MD_DEFAULTS={
